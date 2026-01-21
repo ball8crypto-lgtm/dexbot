@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DexBot | AI-Powered Token Operations on X</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000000;
+            color: #ffffff;
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: #0a0a0a;
+            border-bottom: 1px solid #ff6b00;
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6b00;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav a {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 16px;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .nav a:hover {
+            border: 1px solid #ff6b00;
+            color: #ff6b00;
+        }
+
+        .hero {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 0 40px;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            color: #ff6b00;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: #cccccc;
+            margin-bottom: 40px;
+            max-width: 800px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border: 1px solid #ff6b00;
+            color: #ff6b00;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #333333;
+        }
+
+        .tab {
+            padding: 15px 30px;
+            background: transparent;
+            border: none;
+            color: #888888;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .tab:hover {
+            color: #ffffff;
+        }
+
+        .tab.active {
+            color: #ff6b00;
+            border-bottom: 2px solid #ff6b00;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .section {
+            background: #0a0a0a;
+            border: 1px solid #222222;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: #ff6b00;
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #333333;
+            padding-bottom: 10px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-box {
+            background: #000000;
+            border: 1px solid #333333;
+            padding: 20px;
+        }
+
+        .info-label {
+            color: #888888;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .info-value {
+            color: #ffffff;
+            font-size: 18px;
+            word-break: break-all;
+        }
+
+        .command-box {
+            background: #000000;
+            border: 1px solid #ff6b00;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .command-line {
+            color: #ff6b00;
+            margin-bottom: 10px;
+        }
+
+        .command-text {
+            color: #ffffff;
+            font-size: 16px;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 20px 0;
+        }
+
+        .feature-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid #222222;
+            color: #cccccc;
+        }
+
+        .feature-list li:before {
+            content: ">";
+            color: #ff6b00;
+            margin-right: 10px;
+        }
+
+        .boost-card {
+            background: #000000;
+            border: 1px solid #333333;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .boost-title {
+            color: #ff6b00;
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .boost-description {
+            color: #cccccc;
+            margin-bottom: 15px;
+        }
+
+        .boost-command {
+            background: #0a0a0a;
+            border: 1px solid #ff6b00;
+            padding: 15px;
+            color: #ff6b00;
+            margin-top: 10px;
+        }
+
+        .coming-soon {
+            background: #0a0a0a;
+            border: 1px solid #ff6b00;
+            padding: 40px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .coming-soon-text {
+            color: #ff6b00;
+            font-size: 32px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .footer {
+            background: #0a0a0a;
+            border-top: 1px solid #ff6b00;
+            padding: 40px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .footer-text {
+            color: #888888;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 1px solid #333333;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            border-color: #ff6b00;
+            color: #ff6b00;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .hero-title {
+                font-size: 32px;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .terminal-prompt {
+            color: #ff6b00;
+            margin-right: 10px;
+        }
+
+        .usage-example {
+            background: #000000;
+            border-left: 3px solid #ff6b00;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .example-title {
+            color: #ff6b00;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .example-text {
+            color: #cccccc;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">@dexfunbot</div>
+            <nav class="nav">
+                <a href="#overview">Overview</a>
+                <a href="#token">Token</a>
+                <a href="#boost">Boost</a>
+                <a href="#how-it-works">How It Works</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="status-badge">COMING SOON</div>
+        <h1 class="hero-title">DexBot AI</h1>
+        <p class="hero-subtitle">AI-powered token operations directly from X. Mention @dexfunbot to execute buys, boosts, and DeFi operations powered by $DEXBOT token fees.</p>
+        
+        <div class="command-box">
+            <div class="command-line"><span class="terminal-prompt">$</span> EXAMPLE COMMAND</div>
+            <div class="command-text">@dexfunbot buy $DEX and boost</div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('overview')">Overview</button>
+            <button class="tab" onclick="switchTab('token')">$DEXBOT Token</button>
+            <button class="tab" onclick="switchTab('boost')">Boost Operations</button>
+            <button class="tab" onclick="switchTab('how-it-works')">How It Works</button>
+        </div>
+
+        <div id="overview" class="tab-content active">
+            <div class="section">
+                <h2 class="section-title">What is DexBot?</h2>
+                <p style="color: #cccccc; margin-bottom: 20px;">DexBot is an AI-powered bot operating on X (Twitter) that executes token purchases, boosts, and DeFi operations using accumulated fees from $DEXBOT token transactions. Simply mention @dexfunbot with your command, and the AI handles the rest.</p>
+                
+                <ul class="feature-list">
+                    <li>Mention @dexfunbot on X to execute token operations</li>
+                    <li>AI-powered natural language processing understands your intent</li>
+                    <li>Operations funded by $DEXBOT token transaction fees</li>
+                    <li>Automated buy pressure and token boosts</li>
+                    <li>Transparent on-chain execution</li>
+                    <li>No manual wallet connections required</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Core Features</h2>
+                <div class="info-grid">
+                    <div class="info-box">
+                        <div class="info-label">X Integration</div>
+                        <div class="info-value">Mention @dexfunbot anywhere on X to trigger operations</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-label">AI Processing</div>
+                        <div class="info-value">Natural language understanding for command execution</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-label">Fee-Powered</div>
+                        <div class="info-value">All operations funded by $DEXBOT transaction fees</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-label">Automated Execution</div>
+                        <div class="info-value">Smart contract-based trustless operations</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="coming-soon">
+                <div class="coming-soon-text">Platform Launching Soon</div>
+                <p style="color: #888888; margin-top: 20px;">Follow @dexfunbot on X for launch updates</p>
+            </div>
+        </div>
+
+        <div id="token" class="tab-content">
+            <div class="section">
+                <h2 class="section-title">$DEXBOT Token</h2>
+                <p style="color: #cccccc; margin-bottom: 30px;">The $DEXBOT token powers the entire ecosystem. Transaction fees are accumulated and used to fund bot operations, creating continuous buy pressure and utility.</p>
+
+                <div class="info-grid">
+                    <div class="info-box">
+                        <div class="info-label">Token Symbol</div>
+                        <div class="info-value">$DEXBOT</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-label">Blockchain</div>
+                        <div class="info-value">Solana</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-label">Contract Address</div>
+                        <div class="info-value">TBA</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-label">Status</div>
+                        <div class="info-value">Pre-Launch</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Tokenomics</h2>
+                <ul class="feature-list">
+                    <li>Transaction fees accumulated in treasury wallet</li>
+                    <li>Fees used to fund @dexfunbot operations on X</li>
+                    <li>Creates buy pressure on tokens mentioned by community</li>
+                    <li>Automated boost funding for trending tokens</li>
+                    <li>Transparent on-chain fee usage tracking</li>
+                    <li>Community-driven operation selection</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Fee Distribution</h2>
+                <div class="info-grid">
+                    <div class="info-box">
+                        <div class="info-label">Bot Operations</div>
+                        <div class="info-value">70% - Token buys and boosts requested via X</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-label">Development</div>
+                        <div class="info-value">20% - Platform development and maintenance</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-label">Marketing</div>
+                        <div class="info-value">10% - Community growth and partnerships</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="boost" class="tab-content">
+            <div class="section">
+                <h2 class="section-title">Boost Operations</h2>
+                <p style="color: #cccccc; margin-bottom: 30px;">DexBot can boost tokens by executing strategic buys and promotional activities. All boost operations are funded by accumulated $DEXBOT transaction fees.</p>
+
+                <div class="boost-card">
+                    <div class="boost-title">Token Buy Boost</div>
+                    <div class="boost-description">Request DexBot to purchase a specific token using accumulated fees, creating immediate buy pressure.</div>
+                    <div class="boost-command">@dexfunbot buy $TOKEN</div>
+                </div>
+
+                <div class="boost-card">
+                    <div class="boost-title">Combined Buy and Boost</div>
+                    <div class="boost-description">Execute a token purchase and request promotional boost in one command.</div>
+                    <div class="boost-command">@dexfunbot buy $TOKEN and boost</div>
+                </div>
+
+                <div class="boost-card">
+                    <div class="boost-title">Promotional Boost</div>
+                    <div class="boost-description">Request DexBot to promote a token across partner channels and platforms.</div>
+                    <div class="boost-command">@dexfunbot boost $TOKEN</div>
+                </div>
+
+                <div class="boost-card">
+                    <div class="boost-title">Strategic Accumulation</div>
+                    <div class="boost-description">Request DexBot to accumulate a position over time with smart entry points.</div>
+                    <div class="boost-command">@dexfunbot accumulate $TOKEN</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Boost Requirements</h2>
+                <ul class="feature-list">
+                    <li>Sufficient $DEXBOT fee balance in treasury</li>
+                    <li>Token must be verifiable on Solana blockchain</li>
+                    <li>Valid liquidity pool must exist</li>
+                    <li>Request must come from verified X account</li>
+                    <li>Community voting threshold met for large operations</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="how-it-works" class="tab-content">
+            <div class="section">
+                <h2 class="section-title">How DexBot Works</h2>
+                
+                <div class="usage-example">
+                    <div class="example-title">Step 1: Mention @dexfunbot</div>
+                    <div class="example-text">Create a post on X mentioning @dexfunbot with your command. The AI monitors all mentions in real-time.</div>
+                </div>
+
+                <div class="usage-example">
+                    <div class="example-title">Step 2: AI Processing</div>
+                    <div class="example-text">DexBot's AI engine processes your request, validates the token, and checks treasury balance.</div>
+                </div>
+
+                <div class="usage-example">
+                    <div class="example-title">Step 3: Execution</div>
+                    <div class="example-text">If approved, DexBot executes the operation on-chain using accumulated $DEXBOT transaction fees.</div>
+                </div>
+
+                <div class="usage-example">
+                    <div class="example-title">Step 4: Confirmation</div>
+                    <div class="example-text">DexBot replies to your X post with transaction details and on-chain proof.</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Command Examples</h2>
+                
+                <div class="command-box">
+                    <div class="command-line"><span class="terminal-prompt">$</span> Basic Buy</div>
+                    <div class="command-text">@dexfunbot buy $BONK</div>
+                </div>
+
+                <div class="command-box">
+                    <div class="command-line"><span class="terminal-prompt">$</span> Buy with Boost</div>
+                    <div class="command-text">@dexfunbot buy $WIF and boost for this token</div>
+                </div>
+
+                <div class="command-box">
+                    <div class="command-line"><span class="terminal-prompt">$</span> Natural Language</div>
+                    <div class="command-text">@dexfunbot hey dexbot buy $DEX and boost this project</div>
+                </div>
+
+                <div class="command-box">
+                    <div class="command-line"><span class="terminal-prompt">$</span> Boost Only</div>
+                    <div class="command-text">@dexfunbot boost $SAMO</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Technical Architecture</h2>
+                <ul class="feature-list">
+                    <li>AI-powered natural language processing for command interpretation</li>
+                    <li>Real-time X API integration for mention monitoring</li>
+                    <li>Solana smart contract for trustless fee management</li>
+                    <li>Automated DEX interaction for token operations</li>
+                    <li>Multi-signature treasury for large operations</li>
+                    <li>On-chain proof generation for transparency</li>
+                    <li>Rate limiting and anti-spam protection</li>
+                    <li>Community governance for major decisions</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-text">DEXBOT - AI-POWERED TOKEN OPERATIONS ON X</div>
+        <div class="footer-text">POWERED BY $DEXBOT TOKEN FEES</div>
+        
+        <div class="social-links">
+            <a href="#">X (TWITTER)</a>
+            <a href="#">TELEGRAM</a>
+            <a href="#">DISCORD</a>
+        </div>
+        
+        <div style="margin-top: 40px; color: #555555;">
+            <p>Pre-Launch Phase - All Features Coming Soon</p>
+            <p style="margin-top: 10px;">Contract Address TBA</p>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(tabName) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+    </script>
+</body>
+</html>
